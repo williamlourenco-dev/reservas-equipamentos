@@ -5,6 +5,7 @@ Aplicação web para reservas de equipamentos de um Centro de Atividades, desenv
 ## Pré-requisitos
 
 - [Node.js](https://nodejs.org/) (com `npm`)
+- Ter o Express Generator instalado (npm install -g express-generator).
 - [MySQL](https://www.mysql.com/) em execução localmente com o schema `reservas_equipamentos` criado
 - [MongoDB](https://www.mongodb.com/) em execução localmente (`mongodb://localhost:27017`)
 
@@ -15,8 +16,8 @@ Aplicação web para reservas de equipamentos de um Centro de Atividades, desenv
 1. **Clone o repositório e acesse a pasta do projeto:**
 
    ```bash
-   git clone https://github.com/williamlourenco-dev/back-end-i-avaliacao2.git
-   cd back-end-i-avaliacao2
+   git clone https://github.com/williamlourenco-dev/reservas-equipamentos.git
+   cd reservas-equipamentos
    ```
 
 2. **Instale as dependências:**

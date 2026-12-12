@@ -1,0 +1,47 @@
+<h2 class="mb-4">Realização de Reserva</h2>
+
+<p><b>{{nome}}</b></p>
+<p><b>Categoria: </b>{{categoria}}</p>
+<p><b>Disponibilidade: </b>{{quantidade_disponivel}}</p>
+<hr>
+
+{{#if disponivel}}
+<form method='POST' action='/reserva/cria/{{id}}' class="row g-3">
+    <div class="col-sm-12">
+        <label for="data_uso" class="form-label">Data de uso</label>
+        <input type='date' id="data_uso" name='data_uso' class="form-control" required />
+    </div>
+    <div class="col-sm-12">
+        <label for="periodo" class="form-label">Período</label>
+        <select id="periodo" name="periodo" class="form-select" required>
+            <option value="MANHA">Manhã</option>
+            <option value="TARDE">Tarde</option>
+            <option value="NOITE">Noite</option>
+        </select>
+    </div>
+    <div class="col-sm-12">
+        <label for="quantidade" class="form-label">Quantidade</label>
+        <input type='number' id="quantidade" name='quantidade' value="1" min="1" max="{{quantidade_disponivel}}"
+            class="form-control" required />
+    </div>
+    <div class="col-sm-12">
+        <label for="espaco_id" class="form-label">Espaço</label>
+        {{#if espacos}}
+        <select id="espaco_id" name="espaco_id" class="form-select" required>
+            {{#each espacos}}
+            <option value="{{this.id}}">{{this.nome}} — {{this.localizacao}}</option>
+            {{/each}}
+        </select>
+        {{else}}
+        <p class="text-muted mb-0">Nenhum espaço cadastrado. Clique em <a href="/criadados">Povoamento inicial</a> antes de realizar uma reserva.</p>
+        {{/if}}
+    </div>
+    <div class="col-sm-12">
+        <a href="/" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+        <button type="submit" class="btn btn-success"><i class="bi bi-calendar-check"></i> Confirmar reserva</button>
+    </div>
+</form>
+{{else}}
+<p>Equipamento indisponível para reserva.</p>
+<a href="/" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+{{/if}}
